@@ -2,8 +2,8 @@
 schema_version: 1
 
 context:
-  version: "1.1.3"
-  python_check_max: "3.14"
+  version: "1.2.0"
+  python_check_max: "3.15"
   cov_fail_under: "100"
 
 package:
@@ -12,7 +12,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/p/pylsqpack/pylsqpack-${{ version }}.tar.gz
-  sha256: cd4de1c914be239e99b6251f0c03ceeca5fe4d19dc67b727e921dcf3d3587d4d
+  sha256: 16945d3fe71776ef52be8bb199307738ced6d1200dcfba7699167abbff2f316d
 
 build:
   number: 0
@@ -32,20 +32,18 @@ requirements:
         - python
   host:
     - pip
+    - python
     - setuptools
     - if: is_abi3
       then:
         - python ${{ python_min }}.*
         - python-abi3
-      else:
-        - python
   run:
+    - python
     - if: is_abi3
       then:
         - python >=${{ python_min }}
         - python-abi3
-      else:
-        - python
 
 tests:
   - package_contents:
@@ -71,8 +69,10 @@ tests:
     requirements:
       run:
         - coverage
-        - mypy
         - pytest
+        - if: is_abi3
+          then:
+            - mypy
         - if: is_abi3
           then:
             - python ${{ python_min }}.*
@@ -81,9 +81,9 @@ tests:
       - coverage run --source=pylsqpack --branch -m pytest -vv --tb=long --color=yes
       - if: linux
         then: coverage report --show-missing --skip-covered --fail-under=${{ cov_fail_under }}
-      - mypy -p pylsqpack
       - if: is_abi3
         then:
+          - mypy -p pylsqpack
           - if: unix
             then: abi3audit -s -v --assume-minimum-abi3 ${{ python_min }} "${SP_DIR}/pylsqpack/_binding.abi3.so"
             else: abi3audit -s -v --assume-minimum-abi3 ${{ python_min }} "%SP_DIR%\pylsqpack\_binding.pyd"
