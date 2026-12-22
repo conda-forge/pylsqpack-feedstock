@@ -2,7 +2,7 @@
 schema_version: 1
 
 context:
-  version: "1.2.0"
+  version: "1.2.1"
   python_check_max: "3.15"
   cov_fail_under: "100"
 
@@ -12,7 +12,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/p/pylsqpack/pylsqpack-${{ version }}.tar.gz
-  sha256: 16945d3fe71776ef52be8bb199307738ced6d1200dcfba7699167abbff2f316d
+  sha256: 305d22b5317135c57022e0d6426a504a1498a5bd9fcbf5f547f7f9d750df5fdb
 
 build:
   number: 0
@@ -33,7 +33,7 @@ requirements:
   host:
     - pip
     - python
-    - setuptools
+    - setuptools >=70.1
     - if: is_abi3
       then:
         - python ${{ python_min }}.*
