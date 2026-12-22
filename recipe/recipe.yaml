@@ -33,7 +33,7 @@ requirements:
   host:
     - pip
     - python
-    - setuptools
+    - setuptools >=70.1
     - if: is_abi3
       then:
         - python ${{ python_min }}.*
